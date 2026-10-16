@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>档案-02</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon.png">
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","v60r6kypoj");</script>
 </head>
 <body>
@@ -15,7 +16,7 @@
 <br>
 <p style="font-size:1.4rem">119 111 114 100</p>
 </div>
-<input id="ans" placeholder="输入答案">
+<input id="ans" placeholder="输入答案" onkeydown="if(event.key==='Enter')check()">
 <button onclick="check()">提交</button>
 <button onclick="showHint()">提示</button>
 <div class="tip" id="hintBox"></div>
@@ -26,13 +27,12 @@
 <script>
 const levelNum = 2;
 const nextLevel = "level3.html";
-// 答案：word 反转存储 drow
+// 答案：word
 const answerRev = "drow";
 const hintText = "ASCII十进制码";
 let hintUsed = false;
 let unlock = localStorage.getItem('unlockLevel');
 if(Number(unlock) < levelNum){
-    alert("这份档案尚未解锁，无法访问！");
     location.href = "index.html";
 }
 function check(){
@@ -51,8 +51,6 @@ function showHint(){
         document.getElementById("hintBox").innerText = hintText;
         document.getElementById("hintBox").style.display="block";
         hintUsed=true;
-    }else{
-        alert("提示已用尽");
     }
 }
 </script>

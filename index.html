@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-CN" oncontextmenu="self.event.returnValue=false" onselectstart="return false">
-
 <head>
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/png" href="https://msdsl520.github.io/logo.png">
@@ -18,6 +17,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:description" content="一个平凡的高中生，建起了一个不平凡的网站。未来无论选择何方，愿你始终心怀热爱，在热爱的领域闪闪发光，活成自己最骄傲的模样！加油，毕业生！">
     <meta name="keywords" content="msdsl520,茂盛的森林520,茂盛的森林主页，茂盛的森林开学季">
+    <link rel="stylesheet" href="codewindow.css">
+    
     <title>茂盛的森林的开学季</title>
     <style>
         body{
@@ -88,29 +89,6 @@
                 flex:1 
             }
         }
-        input,textarea{
-            width:100%;
-            box-sizing:border-box;
-            resize:vertical;
-            background-color:#f8f8f8;
-            border: none
-        }
-        #sbtn{
-            width:100%;
-            border-radius:20px;
-            background:#87CEEB;
-            box-shadow:5px 5px 10px #6BA3C7,-5px -5px 10px #A7E5FF;
-            padding:10px;
-            border:none;
-            cursor:pointer;
-            font-size:16px;
-            transition:transform 0.3s ease,box-shadow 0.3s ease;
-            &:hover{
-                transform:scale(1.02);
-                background:#76b6de;
-                box-shadow:5px 5px 10px #76b6de,-5px -5px 10px #A7E5FF
-            }
-        }
         @media(min-width:1024px){
             body{
                 padding:40px
@@ -127,7 +105,7 @@
                 grid-column:2
             }
         }
-        .imgui{
+        [imgui]{
             border-radius:50px;
             background:#ebecef;
             box-shadow:10px 10px 21px #8f9092, -10px -10px 21px #fff
@@ -138,12 +116,12 @@
             display: block;
             padding:5px 0
         }
-        .pjcar{
+        [pjcar]{
             display:flex;
             flex-direction:column;
             gap:15px
         }
-        .sfcar{
+        [sfcar]{
             display:flex;
             align-items:center;
             border-radius:20px;
@@ -153,18 +131,18 @@
             margin-bottom:15px;
             transition:transform 0.3s ease,box-shadow 0.3s ease
         }
-        .sfcar:hover {
+        [sfcar]:hover {
             transform:translateY(-3px);
             box-shadow:12px 12px 25px #8f9092, -12px -12px 25px #fff
         }
-        .sfcar img {
+        [sfcar] img{
             width:80px;
             height:80px;
             border-radius:15px;
             margin-right:15px;
             object-fit:cover
         }
-        .sfcct {
+        [sfcct]{
             flex:1
         }
         .sfnam {
@@ -178,6 +156,45 @@
             color:#666;
             line-height:1.5
         }
+        button{
+            border:none;
+            border-radius:15px;
+            background:#ebecef;
+            box-shadow:5px 5px 10px #8f9092,-5px -5px 10px #ffffff;
+            padding:10px 18px;
+            font-size:14px;
+            color:#333;
+            cursor:pointer;
+            transition: box-shadow 0.3s ease,transform 0.3s ease;
+            white-space:nowrap;
+        }
+        input{
+            width:100%;
+            box-sizing:border-box;
+            resize:vertical;
+            background-color:#f8f8f8;
+            border: none
+        }
+        button:hover{
+            transform: translateY(2px);
+            box-shadow:3px 3px 6px #8f9092,-3px -3px 6px #ffffff;
+        }
+        button:active{
+            transform: translateY(3px);
+            box-shadow:2px 2px 4px #8f9092,-2px -2px 4px #ffffff;
+        }
+        [meow]{
+            display:flex;
+            align-items:center;
+            border-radius:20px;
+            background:#ebecef;
+        }
+        [meow] img{
+            width:70px;
+            border-radius:15px;
+            margin-right:15px;
+            object-fit:cover
+        }
     </style>
     <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","v60r6kypoj");</script>
 </head>
@@ -187,8 +204,8 @@
             <div class="" style="text-align:center;">
                 <a type="button" onclick="hello()">
                     <picture>
-                        <source class="imgui" srcset="wushiba.webp" type="image/webp">
-                        <img class="imgui" src="wushiba.png" alt="开学" width="184" height="184">
+                        <source imgui srcset="wushiba.webp" type="image/webp">
+                        <img imgui src="wushiba.png" alt="开学" width="184" height="184">
                     </picture>
                 </a>
             </div>
@@ -214,30 +231,60 @@
             </div>
             <div class="ui">
                 <h2>我的软件</h2>
-                <div class="pjcar">
-                    <a href="/soft/clock/" target="_blank" class="sfcar">
+                <div pjcar>
+                    <a sfcar>
+                        <img src="cipherpage/icon.webp" alt="cipherpage" loading="lazy">
+                        <div sfcct>
+                            <div class="sfnam" style="color:#888">CipherPage｜密页档案(待发布)</div>
+                            <div class="sfdec">前端控制台解谜游戏</div>
+                            
+                        </div>
+                        <button id="openModalBtn">订阅上线通知</button>
+                    </a>
+                    <a href="/soft/clock/" target="_blank" sfcar>
                         <img src="/soft/clock/icon.png"alt="番茄时钟" loading="lazy">
-                        <div class="sfcct">
+                        <div sfcct>
                             <div class="sfnam">番茄时钟</div>
                             <div class="sfdec">一个简约的番茄钟工具</div>
                         </div>
                     </a>
-                    <a href="/soft/mdtest/" target="_blank" class="sfcar">
+                    <a href="/soft/mdtest/" target="_blank" sfcar>
                         <img src="/soft/mdtest/icon-big.png" alt="运势测算" loading="lazy">
-                        <div class="sfcct">
+                        <div sfcct>
                             <div class="sfnam">运势测算</div>
                             <div class="sfdec">没什么用的数学……（毫无科学依据）</div>
                         </div>
                     </a>
                 </div>
-                <div class="sfdec">图标自己画的，不太好别介意(。・ω・。)</div>
             </div>
         </main>
         <aside class="sbar"></aside>
     </div>
-    <script
-        type="text/javascript">var clicks=0;function hello(){clicks += 1;document.getElementById("clicks").innerHTML=clicks;if(clicks>=5) { alert("你发现了一个小彩蛋"); window.location.href = '/egg' } };
+    <div class="mask" id="mask">
+        <div class="modal">
+        <span class="close-btn" id="closeModal">×</span>
+        <div meow>
+            <img src="meow/favicon.webp" alt="cipherpage" loading="lazy">
+            <div sfcct>
+                <div class="sfnam">使用Meow订阅</div>
+                <a href="https://appgallery.huawei.com/app/detail?id=com.chuckfang.meow">下载Meow</a>
+            </div>
+        </div>     
+        <div class="form-item">
+            <input id="meow" placeholder="请输入Meow账号">
+        </div>
+        <div class="form-item send-row">
+            <input type="text" id="smsCode" maxlength="6" placeholder="验证码" oninput="this.value=this.value.replace(/\D/g,'')">
+            <button id="sendBtn">发送验证码</button>
+        </div>
+        <div class="confirm-wrap">
+            <button id="confirmBtn">确认</button>
+        </div>
+        </div>
+    </div>
+    <script>
+        var clicks=0;function hello(){clicks+=1;if(clicks>=5){alert("你发现了一个小彩蛋");window.location.href='/egg'}};
     </script>
-    <img alt=none id=clicks style="display:none;"></img>
+    <script src="sendcode.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>档案-07</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon.png">
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","v60r6kypoj");</script>
 </head>
 <body>
@@ -12,7 +13,7 @@
 <p>这一页的答案，不在页面文字里。</p>
 <p>管理员在控制台，留了一段话。</p>
 </div>
-<input id="ans" placeholder="输入答案">
+<input id="ans" placeholder="输入答案" onkeydown="if(event.key==='Enter')check()">
 <button onclick="check()">提交</button>
 <button onclick="showHint()">提示</button>
 <div class="tip" id="hintBox"></div>
@@ -29,13 +30,12 @@ const hintText = "F12控制台提示你调用一个函数";
 let hintUsed = false;
 let unlock = localStorage.getItem('unlockLevel');
 if(Number(unlock) < levelNum){
-    alert("这份档案尚未解锁，无法访问！");
     location.href = "index.html";
 }
 window.reveal = function(){ return "echo"; };
 console.log("%c[密页档案] 第7页 · 控制台记录","color:#7f7;font-weight:bold;");
 console.log("这一页的答案没有写在地上，而是被封存在一个函数里。");
-console.log(" window.reveal() ");
+console.log("window.reveal()");
 
 function check(){
     let input = document.getElementById("ans").value.trim().toLowerCase();
@@ -53,8 +53,6 @@ function showHint(){
         document.getElementById("hintBox").innerText = hintText;
         document.getElementById("hintBox").style.display="block";
         hintUsed=true;
-    }else{
-        alert("提示已用尽");
     }
 }
 </script>

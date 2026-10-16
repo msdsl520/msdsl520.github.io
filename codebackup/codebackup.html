@@ -1,3 +1,27 @@
+input,textarea{
+            width:100%;
+            box-sizing:border-box;
+            resize:vertical;
+            background-color:#f8f8f8;
+            border: none
+        }
+        #sbtn{
+            width:100%;
+            border-radius:20px;
+            background:#87CEEB;
+            box-shadow:5px 5px 10px #6BA3C7,-5px -5px 10px #A7E5FF;
+            padding:10px;
+            border:none;
+            cursor:pointer;
+            font-size:16px;
+            transition:transform 0.3s ease,box-shadow 0.3s ease;
+            &:hover{
+                transform:scale(1.02);
+                background:#76b6de;
+                box-shadow:5px 5px 10px #76b6de,-5px -5px 10px #A7E5FF
+            }
+        }
+
 <div class="ui">
     <h3>七夕表白墙</h3>
     <div><b for="nminput">姓名：</b><input type="text" id="nminput" placeholder="不填则匿名"></div>
