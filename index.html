@@ -16,9 +16,7 @@
     <meta name="robots" content="max-image-preview:large">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:description" content="一个平凡的高中生，建起了一个不平凡的网站。未来无论选择何方，愿你始终心怀热爱，在热爱的领域闪闪发光，活成自己最骄傲的模样！加油，毕业生！">
-    <meta name="keywords" content="msdsl520,茂盛的森林520,茂盛的森林主页，茂盛的森林开学季">
-    <link rel="stylesheet" href="codewindow.css">
-    
+    <meta name="keywords" content="msdsl520,茂盛的森林520,茂盛的森林主页，茂盛的森林开学季">    
     <title>茂盛的森林的开学季</title>
     <style>
         body{
@@ -173,7 +171,7 @@
             box-sizing:border-box;
             resize:vertical;
             background-color:#f8f8f8;
-            border: none
+            border:none
         }
         button:hover{
             transform: translateY(2px);
@@ -183,17 +181,29 @@
             transform: translateY(3px);
             box-shadow:2px 2px 4px #8f9092,-2px -2px 4px #ffffff;
         }
-        [meow]{
-            display:flex;
-            align-items:center;
-            border-radius:20px;
-            background:#ebecef;
+       .hitokoto{
+            margin:15px 0;
         }
-        [meow] img{
-            width:70px;
-            border-radius:15px;
-            margin-right:15px;
-            object-fit:cover
+
+       [sfcar] img[bookcv]{
+            width:96px;
+            height:auto;
+            aspect-ratio:3/4
+        }
+        [bookrow]{
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:15px;
+            max-width:640px
+        }
+        [bookrow]>[sfcar]{
+            margin-bottom:0
+        }
+        @media(max-width:600px){
+            [bookrow]{
+                grid-template-columns:1fr;
+                max-width:none
+            }
         }
     </style>
     <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","v60r6kypoj");</script>
@@ -213,9 +223,34 @@
         <main class="mctnt">
             <div class="ui">
                 <h2>个人介绍</h2>
-                <p>新高一学生，即将开学！<br>愿你带着初中的纯真与热忱，奔赴下一场山海。<br>前路或许有风雨，但请记得：每一次挑战都是成长的勋章，每一份坚持都会让梦想更近一步。<br>愿你的行囊里装满勇气与智慧，眼里永远有星辰大海，脚下踏出属于自己的璀璨轨迹。<br>未来无论选择何方，愿你始终心怀热爱，在热爱的领域闪闪发光，活成自己最骄傲的模样！<br>
+                <p>新高一学生，正在奔赴远方！<br>愿你带着纯真与热忱，奔赴下一场山海。<br>前路或许有风雨，但请记得：每一次挑战都是成长的勋章，每一份坚持都会让梦想更近一步。<br>愿你的行囊里装满勇气与智慧，眼里永远有星辰大海，脚下踏出属于自己的璀璨轨迹。<br>未来无论选择何方，愿你始终心怀热爱，在热爱的领域闪闪发光，活成自己最骄傲的模样！<br></p>
+                <p class="atcl hitokoto" id="hitokotoText">步履不停，自有星光落于前路。</p>
                 <h5>加油，高中生！</h5>
-                </p>
+            </div>
+            <div class="ui">
+                <h2>小说</h2>
+                <div class="ctir">
+                <main class="mctnt">
+                    <div bookrow>
+                    <a href="/novel/58xiantu/">
+                        <article sfcar>
+                            <img bookcv src="/novel/58xiantu/cover.png" alt="书籍封面">
+                            <div sfcct>
+                            <div class="sfnam" style="font-size:18px;">五八仙途</div>
+                            <p class="sfdec">这不是一本教人打赢别人的修仙书，是一本教人怎么把会的交给别人的书</p>
+                            </div>
+                        </article>
+                    </a>
+                    <article sfcar style="display:none;">
+                        <img bookcv src="" alt="test">
+                        <div sfcct>
+                        <div class="sfnam"></div>
+                        <p class="sfdec"></p>
+                        </div>
+                    </article>
+                    </div>
+                </main>
+                </div>
             </div>
             <div class="alst">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -232,15 +267,6 @@
             <div class="ui">
                 <h2>我的软件</h2>
                 <div pjcar>
-                    <a sfcar style="display:none;">
-                        <img src="cipherpage/icon.webp" alt="cipherpage" loading="lazy">
-                        <div sfcct>
-                            <div class="sfnam" style="color:#888">CipherPage｜密页档案(待发布)</div>
-                            <div class="sfdec">前端控制台解谜游戏</div>
-                            
-                        </div>
-                        <button id="openModalBtn">订阅上线通知</button>
-                    </a>
                     <a href="/soft/clock/" target="_blank" sfcar>
                         <img src="/soft/clock/icon.png"alt="番茄时钟" loading="lazy">
                         <div sfcct>
@@ -260,31 +286,26 @@
         </main>
         <aside class="sbar"></aside>
     </div>
-    <div class="mask" id="mask" style="display:none;">
-        <div class="modal">
-        <span class="close-btn" id="closeModal">×</span>
-        <div meow>
-            <img src="meow/favicon.webp" alt="cipherpage" loading="lazy">
-            <div sfcct>
-                <div class="sfnam">使用Meow订阅</div>
-                <a href="https://appgallery.huawei.com/app/detail?id=com.chuckfang.meow">下载Meow</a>
-            </div>
-        </div>     
-        <div class="form-item">
-            <input id="meow" placeholder="请输入Meow账号">
-        </div>
-        <div class="form-item send-row">
-            <input type="text" id="smsCode" maxlength="6" placeholder="验证码" oninput="this.value=this.value.replace(/\D/g,'')">
-            <button id="sendBtn">发送验证码</button>
-        </div>
-        <div class="confirm-wrap">
-            <button id="confirmBtn">确认</button>
-        </div>
-        </div>
-    </div>
     <script>
         var clicks=0;function hello(){clicks+=1;if(clicks>=5){alert("你发现了一个小彩蛋");window.location.href='/egg'}};
     </script>
-    <script src="sendcode.js"></script>
+  <script>
+    async function getHitokoto() {
+        const el = document.getElementById('hitokotoText');
+        try {
+        const res = await fetch('https://v1.hitokoto.cn/?c=i');
+        if (!res.ok) throw new Error('请求失败');
+        const data = await res.json();
+        const author = data.from_who || data.from || '佚名';
+        el.textContent = data.hitokoto + ' —— ' + author;
+        } catch (err) {
+        console.error('获取一言出错：', err);
+        el.textContent = '步履不停，自有星光落于前路。 —— 备用句';
+        }
+    }
+    getHitokoto();
+    </script>
+
+
 </body>
 </html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寂静群山 - 小说阅读</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='3' width='16' height='18' rx='2' fill='%23223055'/><rect x='8' y='7' width='8' height='1.5' fill='%23d9b86a'/><rect x='8' y='10.5' width='6' height='1.5' fill='%23d9b86a'/></svg>">
+<style>
+body{
+    font-family:Arial, sans-serif;
+    line-height:1.6;
+    margin:0;
+    padding:20px;
+    background:#ebecef;
+    color:#333
+}
+a{
+    text-decoration:none;
+    color:#0066cc
+}
+h2,h3{
+    color:#222
+}
+.ui{
+    border-radius:20px;
+    background:#ebecef;
+    box-shadow:10px 10px 21px #8f9092, -10px -10px 21px #fff;
+    padding:15px;
+    margin-bottom:20px
+}
+.ctir{
+    max-width:1200px;
+    margin:0 auto
+}
+@media(min-width:768px){
+    body {
+        padding:30px
+    }
+    .ui{
+        padding:20px
+    }
+}
+@media(min-width:1024px){
+    body{
+        padding:40px
+    }
+}
+.atcl{
+    font-size:16px;
+    line-height:1.8;
+    display: block;
+    padding:5px 0
+}
+[sfcar]{
+    display:flex;
+    align-items:center;
+    border-radius:20px;
+    background:#ebecef;
+    box-shadow:10px 10px 21px #8f9092, -10px -10px 21px #fff;
+    padding:15px;
+    margin-bottom:15px;
+    transition:transform 0.3s ease,box-shadow 0.3s ease
+}
+[sfcar]:hover {
+    transform:translateY(-3px);
+    box-shadow:12px 12px 25px #8f9092, -12px -12px 25px #fff
+}
+[sfcar] img{
+    width:80px;
+    height:80px;
+    border-radius:15px;
+    margin-right:15px;
+    object-fit:cover
+}
+[sfcct]{
+    flex:1
+}
+.sfnam {
+    font-size:18px;
+    font-weight:bold;
+    color:#000;
+    margin-bottom:5px
+}
+.sfdec {
+    font-size:14px;
+    color:#666;
+    line-height:1.5
+}
+button{
+    border:none;
+    border-radius:15px;
+    background:#ebecef;
+    box-shadow:5px 5px 10px #8f9092,-5px -5px 10px #ffffff;
+    padding:10px 18px;
+    font-size:14px;
+    color:#333;
+    cursor:pointer;
+    transition: box-shadow 0.3s ease,transform 0.3s ease;
+    white-space:nowrap;
+}
+button:hover{
+    transform: translateY(2px);
+    box-shadow:3px 3px 6px #8f9092,-3px -3px 6px #ffffff;
+}
+button:active{
+    transform: translateY(3px);
+    box-shadow:2px 2px 4px #8f9092,-2px -2px 4px #ffffff;
+}
+
+/* ===== 新增：仅本页需要的几条 ===== */
+[sfcar] img[bookcv]{
+    width:220px;
+    height:auto;
+    aspect-ratio:3/4
+}
+[bookhd] h2{
+    font-size:26px;
+    margin:0 0 8px
+}
+[sfcct] p{
+    margin:0 0 10px
+}
+[bookdir]{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:4px 20px
+}
+@media(min-width:768px){
+    [bookdir]{
+        grid-template-columns:repeat(3,minmax(0,1fr))
+    }
+}
+@media(max-width:600px){
+    [sfcar] img[bookcv]{
+        width:110px
+    }
+    [bookdir]{
+        grid-template-columns:1fr
+    }
+}
+</style>
+</head>
+<body>
+<div class="ctir">
+  <main class="mctnt">
+
+    <!-- 书籍信息 -->
+    <article sfcar bookhd>
+      <img bookcv src="cover.png" alt="《五八仙途》书籍封面">
+      <div sfcct>
+        <h2>五八仙途</h2>
+        <p class="sfdec">茂盛的森林 著 · 修仙 ·  · 连载 · 共 2 章</p>
+        <p class="sfdec">五十八中的陈默数学十五分，英语二十八，全校排名从后往前三秒就能找到。<br>
+高三那年，他在旧图书馆捡到一枚刻着 “五八” 的玉佩，里面住着一个三百年前被除名的教导主任。仙尊收下他，只提一个条件：按他的教法来。<br>
+教法很怪：跑八百米，教同学跳远，帮食堂阿姨算账。因为这里的高考叫升仙大典，而《万法归宗》只有一条规矩 —— 想成丹，先教出十个金丹。<br>
+从两个徒弟，到在仙界重开一所有教无类的学宫，他走了四百九十九步。第一步，是把作业本推给同桌，说：这题我教你。</p>
+        <button id="startRead">开始阅读</button>
+      </div>
+    </article>
+
+    <section class="ui">
+      <h3>章节目录</h3>
+      <h3 style="font-size:16px;margin:16px 0 4px">第一卷·校园风云</h3>
+      <div bookdir>
+        <a class="atcl" href="read/ch-1.html">第一章 学渣的日常</a>
+        <a class="atcl" href="read/ch-2.html">第二章 旧图书馆奇遇</a>
+       
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ===== 阅读进度 =====
+// 书籍 ID：改这里即可，存储键名为 novelRead-{BOOK_ID}
+const BOOK_ID = '58xiantu';
+const READ_KEY = 'novelRead-' + BOOK_ID;
+
+function getLastChapter(){
+  try { return parseInt(localStorage.getItem(READ_KEY), 10) || 0; }
+  catch(e){ return 0; }
+}
+function setLastChapter(n){
+  try { localStorage.setItem(READ_KEY, String(n)); } catch(e){}
+}
+
+// 章节页地址：第 N 章 → read/ch-N.html
+function chapterUrl(n){
+  return 'read/ch-' + n + '.html';
+}
+
+// 从 href="read/ch-12.html" 里取出章节号
+function chapterNo(link){
+  var m = (link.getAttribute('href') || '').match(/ch-(\d+)\.html/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function chapterExists(n){
+  return !!document.querySelector('[bookdir] .atcl[href="' + chapterUrl(n) + '"]');
+}
+
+// 开始阅读：跳到上次读到的章节页，没有记录则第 1 章
+document.getElementById('startRead').addEventListener('click', function(){
+  var n = getLastChapter();
+  if(!n || !chapterExists(n)) n = 1;
+  setLastChapter(n);
+  location.href = chapterUrl(n);
+});
+
+// 章节点击：记录进度，然后正常跳转
+document.querySelectorAll('[bookdir] .atcl').forEach(function(link){
+  link.addEventListener('click', function(){
+    var n = chapterNo(link);
+    if(n) setLastChapter(n);
+  });
+});
+</script>
+</body>
+</html>
