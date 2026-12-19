@@ -98,8 +98,6 @@ button:active{
     transform: translateY(3px);
     box-shadow:2px 2px 4px #8f9092,-2px -2px 4px #ffffff;
 }
-
-/* ===== 新增：仅本页需要的几条 ===== */
 [sfcar] img[bookcv]{
     width:220px;
     height:auto;
@@ -129,4 +127,16 @@ button:active{
     [bookdir]{
         grid-template-columns:1fr
     }
+}
+.sfact{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:4px
+}
+.sfprog{
+    font-size:14px;
+    color:#666;
+    white-space:nowrap
 }

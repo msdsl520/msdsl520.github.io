@@ -35,3 +35,12 @@ document.querySelectorAll('[bookdir] .atcl').forEach(function(link){
     if(n) setLastChapter(n);
   });
 });
+function renderProgress(){
+  var el = document.getElementById('readProgress');
+  if(!el) return;
+  var total = parseInt(el.getAttribute('data-total'), 10) || 0;
+  var n = getLastChapter();
+  if(!n || !chapterExists(n)) n = 0;
+  el.textContent = n ? ('读到第' + n + '章，共' + total + '章') : ('共' + total + '章');
+}
+renderProgress();
