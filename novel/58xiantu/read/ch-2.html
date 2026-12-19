@@ -5,110 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第二章 旧图书馆奇遇</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='3' width='16' height='18' rx='2' fill='%23223055'/><rect x='8' y='7' width='8' height='1.5' fill='%23d9b86a'/><rect x='8' y='10.5' width='6' height='1.5' fill='%23d9b86a'/></svg>">
-<style>
-body{
-    font-family:Arial, sans-serif;
-    line-height:1.6;
-    margin:0;
-    padding:20px;
-    background:#ebecef;
-    color:#333
-}
-a{
-    text-decoration:none;
-    color:#0066cc
-}
-h1,h2,h3{
-    color:#222
-}
-.ui{
-    border-radius:20px;
-    background:#ebecef;
-    box-shadow:10px 10px 21px #8f9092, -10px -10px 21px #fff;
-    padding:15px;
-    margin-bottom:20px
-}
-@media(min-width:768px){
-    body {
-        padding:30px
-    }
-    .ui{
-        padding:20px
-    }
-}
-@media(min-width:1024px){
-    body{
-        padding:40px
-    }
-}
-.atcl{
-    font-size:16px;
-    line-height:1.8;
-    display: block;
-    padding:5px 0
-}
-.sfdec {
-    font-size:14px;
-    color:#666;
-    line-height:1.5
-}
-button{
-    border:none;
-    border-radius:15px;
-    background:#ebecef;
-    box-shadow:5px 5px 10px #8f9092,-5px -5px 10px #ffffff;
-    padding:10px 18px;
-    font-size:14px;
-    color:#333;
-    cursor:pointer;
-    transition: box-shadow 0.3s ease,transform 0.3s ease;
-    white-space:nowrap;
-}
-button:hover{
-    transform: translateY(2px);
-    box-shadow:3px 3px 6px #8f9092,-3px -3px 6px #ffffff;
-}
-button:active{
-    transform: translateY(3px);
-    box-shadow:2px 2px 4px #8f9092,-2px -2px 4px #ffffff;
-}
-[readpg]{
-    max-width:780px;
-    margin:0 auto
-}
-[readpg] h1{
-    font-size:26px;
-    line-height:1.4;
-    margin:6px 0 22px
-}
-[readpg] p{
-    font-size:17px;
-    line-height:2;
-    text-indent:2em;
-    margin:0 0 1.1em
-}
-[chnav]{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    margin-top:28px;
-    padding-top:20px;
-    border-top:1px solid #dcdee3
-}
-[chnav] .atcl{
-    padding:0;
-    text-align:center
-}
-button[disabled]{
-    opacity:.4;
-    cursor:default;
-    box-shadow:none;
-    transform:none
-}
-</style>
+<link rel="stylesheet" href="/novel/chapter.css">
 </head>
-<body>
+<body bookid="58xiantu" chapter="2" hasnext="true">
 <div readpg>
   <article class="ui">
     <div class="sfdec">五八仙途 · 第 2 章</div>
@@ -206,25 +105,6 @@ button[disabled]{
   </article>
 </div>
 
-<script>
-// ===== 阅读进度：每次进入正文都写入 =====
-const BOOK_ID = '58xiantu';               // 与书籍页保持一致
-const CHAPTER_NO = 2;
-const READ_KEY = 'novelRead-' + BOOK_ID;
-
-try { localStorage.setItem(READ_KEY, String(CHAPTER_NO)); } catch(e) {}
-
-// ===== 是否还有下一章：true 可翻页，false 则“下一章”禁用 =====
-const HAS_NEXT = false;
-
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-
-if(prevBtn && CHAPTER_NO <= 1) prevBtn.disabled = true;
-if(nextBtn) nextBtn.disabled = !HAS_NEXT;
-
-if(prevBtn) prevBtn.addEventListener('click', function(){ location.href = 'ch-' + (CHAPTER_NO - 1) + '.html'; });
-if(nextBtn) nextBtn.addEventListener('click', function(){ location.href = 'ch-' + (CHAPTER_NO + 1) + '.html'; });
-</script>
+<script src="/novel/chapter.js"></script>
 </body>
 </html>
